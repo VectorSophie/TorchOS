@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cinder</title>
+<style>
+@font-face{font-family:G11;src:url(fonts/Galmuri11.woff2)}
+@font-face{font-family:G11;font-weight:700;src:url(fonts/Galmuri11-Bold.woff2)}
+@font-face{font-family:GM;src:url(fonts/GalmuriMono11.woff2)}
+:root{--ink:#111;--paper:#fbfaf6;--ember:#e8410f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{font:11px/1.4 G11,monospace;color:var(--ink);-webkit-font-smoothing:none;font-smooth:never;image-rendering:pixelated;
+  background-color:var(--paper);
+  /* 1-bit dither wallpaper: 25% dots */
+  background-image:radial-gradient(var(--ink) 0.6px,transparent 0.7px);background-size:3px 3px}
+.px{image-rendering:pixelated}
+/* menu bar */
+.bar{position:absolute;left:0;top:0;right:0;height:22px;background:var(--paper);border-bottom:1px solid var(--ink);display:flex;align-items:center;padding:0 8px;gap:14px}
+.bar b{font-weight:700}
+.ws{display:flex;gap:3px}
+.ws i{width:14px;height:12px;border:1px solid var(--ink);display:block;font-style:normal;font-size:9px;text-align:center;line-height:10px}
+.ws i.on{background:var(--ink);color:var(--paper)}
+.ws i.has{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 3px)}
+.grow{flex:1}
+.bat{display:inline-block;width:18px;height:9px;border:1px solid var(--ink);position:relative;vertical-align:-1px}
+.bat:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:var(--ink)}
+.bat span{position:absolute;left:1px;top:1px;bottom:1px;width:10px;background:var(--ink)}
+/* windows */
+.win{position:absolute;background:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.title{height:18px;border-bottom:1px solid var(--ink);display:flex;align-items:center;padding:0 6px;gap:6px;
+  background:repeating-linear-gradient(var(--paper) 0 2px,var(--ink) 2px 3px);background-size:100% 3px;background-position:0 2px}
+.title .box{width:11px;height:11px;border:1px solid var(--ink);background:var(--paper)}
+.title .t{background:var(--paper);padding:0 6px;margin:0 auto;font-weight:700}
+.dim .title{background:var(--paper)}
+.body{padding:8px 10px}
+.mono{font-family:GM,monospace}
+.term .body{font-family:GM;line-height:16px}
+.term .p{color:var(--ink)}
+.ok{display:inline-block;background:var(--ink);color:var(--paper);padding:0 3px}
+.ember{color:#b83a0b} /* text-safe ember: 5.5:1 on paper; #e8410f is kept for fills */
+/* launcher */
+.launch{position:absolute;left:380px;top:188px;width:520px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.q{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ink);font-size:22px;line-height:22px}
+.q .cur{display:inline-block;width:11px;height:20px;background:var(--ink);vertical-align:-3px}
+.res{padding:4px 0}
+.r{display:flex;gap:10px;align-items:center;padding:5px 12px}
+.r.sel{background:var(--ink);color:var(--paper)}
+.r .ic{width:16px;height:16px;flex:none}
+.r .k{margin-left:auto;opacity:.75}
+.hint{border-top:1px solid var(--ink);padding:5px 12px;display:flex;gap:16px;font-size:11px}
+.kbd{border:1px solid currentColor;padding:0 3px}
+/* notification */
+.note{position:absolute;right:14px;bottom:14px;width:248px;background:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:8px 10px;display:flex;gap:10px}
+.stamp{border:2px solid var(--ember);color:#b83a0b;font-weight:700;padding:2px 4px;height:fit-content;font-size:11px}
+/* save points strip */
+.roll{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:flex-end}
+.card{width:92px;background:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:4px;font-size:9px;font-family:G11}
+.card .shot{height:52px;border:1px solid var(--ink);background:radial-gradient(var(--ink) .6px,transparent .7px) 0 0/3px 3px;margin-bottom:3px;position:relative}
+.card .shot:after{content:"";position:absolute;left:6px;top:6px;width:40px;height:26px;background:var(--paper);border:1px solid var(--ink)}
+.card.new{border-width:2px}
+.label{position:absolute;font-size:9px;background:var(--ink);color:var(--paper);padding:1px 4px}
+</style></head><body>
+
+<div class="bar">
+  <svg class="px" width="12" height="14" viewBox="0 0 6 7" shape-rendering="crispEdges"><path fill="#e8410f" d="M2 0h1v1h1v1h1v3h-1v1h-3v-1h-1v-2h1v-1h1z"/><path fill="#111" d="M2 6h2v1h-2z"/></svg>
+  <b>Torch</b>
+  <div class="ws"><i>1</i><i class="on">2</i><i class="has">3</i><i>4</i></div>
+  <span>tide-model — kitty</span>
+  <span class="grow"></span>
+  <span>저장 14</span>
+  <span>Wi-Fi</span>
+  <span><span class="bat"><span></span></span> 71%</span>
+  <b>화 21:14</b>
+</div>
+
+<div class="win dim" style="left:24px;top:46px;width:520px;height:330px">
+  <div class="title"><span class="box"></span><span class="t">연구노트.md — ~/bench/tide-model</span></div>
+  <div class="body" style="line-height:18px">
+    <p style="font-size:16px;font-weight:700;margin-bottom:6px">Tide model, week 3</p>
+    <p>Residuals look seasonal. Try a 12.42 h component first.</p>
+    <p>조석 성분 M2를 먼저 넣어 보기. 나머지는 다음 주.</p>
+    <p style="margin-top:8px">— [x] load gauge data (2019–2026)</p>
+    <p>— [ ] fit harmonic model</p>
+    <p>— [ ] compare with last year's notes</p>
+  </div>
+</div>
+
+<div class="win term" style="left:566px;top:46px;width:690px;height:330px">
+  <div class="title"><span class="box"></span><span class="t">kitty — ~/bench/tide-model</span></div>
+  <div class="body">
+    <div><span class="p">~/bench/tide-model ▸</span> torch save "before trying niri"</div>
+    <div>checking ........................ <span class="ok">ok</span></div>
+    <div>save point 14 made in 0.4 s · system only, /home untouched</div>
+    <div style="opacity:.7">undo any time: torch back 14</div>
+    <div style="margin-top:10px"><span class="p">~/bench/tide-model ▸</span> torch try</div>
+    <div>next boot runs a <u>copy</u> of this system.</div>
+    <div>whatever you do there is thrown away unless you keep it.</div>
+    <div style="margin-top:6px">restart into the copy now? [y/N] <span style="display:inline-block;width:7px;height:13px;background:#111;vertical-align:-2px"></span></div>
+  </div>
+</div>
+
+<div class="launch">
+  <div class="q"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M1 1h4v1h1v3h-1v1h-4v-1h-1v-3h1zM1 2v3h4v-3zM6 6h1v1h1v1h-1v-1h-1z" fill="#111"/></svg>ni<span class="cur"></span></div>
+  <div class="res">
+    <div class="r sel"><svg class="ic" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#fbfaf6" d="M1 1h6v6h-6zM2 2v4h4v-4z"/><path fill="#fbfaf6" d="M3 3h2v2h-2z"/></svg>niri <span style="opacity:.8">— scrolling tiling compositor</span><span class="k">try it ↵</span></div>
+    <div class="r"><svg class="ic" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#111" d="M3 0h2v1h1v1h1v4h-1v1h-1v1h-2v-1h-1v-1h-1v-4h1v-1h1z"/></svg>Night light<span class="k">setting</span></div>
+    <div class="r"><svg class="ic" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#111" d="M0 1h3v1h5v6h-8zM1 3v4h6v-4z"/></svg>~/notes/niri-ideas.md<span class="k">file</span></div>
+    <div class="r"><svg class="ic" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#111" d="M1 0h6v8h-6zM2 1v6h4v-6zM3 2h2v1h-2zM3 4h2v1h-2z"/></svg>“niri” in the almanac — tried twice in 2026<span class="k">history</span></div>
+  </div>
+  <div class="hint"><span><span class="kbd">↵</span> open</span><span><span class="kbd">tab</span> more</span><span><span class="kbd">?</span> why</span><span class="grow" style="flex:1"></span><span>4 results</span></div>
+</div>
+
+<div class="note">
+  <div class="stamp">SAVED</div>
+  <div><b>Save point 14</b><br>before trying niri<br><span style="opacity:.7">21:14 · 0.4 s · 38 MB</span></div>
+</div>
+
+<div class="roll">
+  <div class="card"><div class="shot"></div>12 · Mon<br>kernel 7.3</div>
+  <div class="card"><div class="shot"></div>13 · Tue<br>krita</div>
+  <div class="card new"><div class="shot"></div><b>14 · now</b><br>before niri</div>
+</div>
+<div class="label" style="left:14px;bottom:100px">save points</div>
+</body></html>

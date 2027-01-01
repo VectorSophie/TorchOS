@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Four Colors</title>
+<style>
+@font-face{font-family:GM;src:url(fonts/GalmuriMono11.woff2)}
+@font-face{font-family:G11;src:url(fonts/Galmuri11.woff2)}
+@font-face{font-family:G11;font-weight:700;src:url(fonts/Galmuri11-Bold.woff2)}
+/* the whole system is drawn with four colours: bg, fg, a1, a2. Swap them and everything follows. */
+:root{--bg:#1b1410;--fg:#f0e4cf;--a1:#ff6a2b;--a2:#7fb8a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:11px/16px GM,monospace;-webkit-font-smoothing:none}
+.col{position:absolute;top:0;bottom:22px;border-right:1px solid var(--fg);overflow:hidden}
+.tag{background:var(--fg);color:var(--bg);padding:3px 8px;white-space:nowrap;overflow:hidden}
+.tag b{font-weight:normal;background:var(--bg);color:var(--fg);padding:0 4px;margin-right:6px}
+.tag .cmd{margin-right:10px}
+.tag .cmd.hot{background:var(--a1);color:var(--bg);padding:0 3px}
+.win{border-bottom:1px solid var(--fg)}
+.txt{padding:6px 8px} .txt>div{white-space:pre}
+.a1{color:var(--a1)} .a2{color:var(--a2)}
+.sel{background:var(--a2);color:var(--bg)}
+.dim{opacity:.6}
+.status{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--bg);border-top:1px solid var(--fg);display:flex;align-items:center;gap:16px;padding:0 8px}
+.status .grow{flex:1}
+.flash{background:var(--a1);color:var(--bg);padding:0 6px}
+.box{display:inline-block;width:8px;height:8px;border:1px solid var(--fg);vertical-align:-1px;margin-right:2px}
+.box.on{background:var(--fg)}
+.cursor{display:inline-block;width:6px;height:12px;background:var(--a1);vertical-align:-2px}
+.swatches{position:absolute;right:16px;top:40px;width:250px;border:1px solid var(--fg);background:var(--bg)}
+.sw{display:flex;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid var(--fg)}
+.sw i{width:14px;height:14px;display:block;border:1px solid var(--fg)}
+.mini{display:flex;gap:2px}
+</style></head><body>
+
+<!-- column 1: notes -->
+<div class="col" style="left:0;width:420px">
+  <div class="tag"><b>연구노트.md</b><span class="cmd">Put</span><span class="cmd">Undo</span><span class="cmd">Look</span><span class="cmd">Save</span></div>
+  <div class="txt" style="font-family:G11;font-size:11px;line-height:18px">
+    <div style="font-weight:700">Tide model, week 3</div>
+    <div>Residuals look seasonal. Try a 12.42 h component first.</div>
+    <div>조석 성분 M2를 먼저 넣어 보기. 나머지는 다음 주.</div>
+    <div style="margin-top:8px">[x] load gauge data (2019–2026)</div>
+    <div>[ ] fit harmonic model</div>
+    <div>[ ] compare with <span class="sel">last-year.md</span> <span class="dim">← click to open</span></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:300px;border-top:1px solid var(--fg)">
+    <div class="tag"><b>machine.txt</b><span class="cmd">Put</span><span class="cmd">Run</span></div>
+    <div class="txt">
+      <div class="dim">a plain text file. any line in a box is a button;</div>
+      <div class="dim">middle-click runs it, the output opens beside it.</div>
+      <div style="margin-top:8px">after a big update:</div>
+      <div>  <span class="sel">torch doctor</span>   <span class="sel">torch look 12..14</span></div>
+      <div style="margin-top:8px">when something feels off:</div>
+      <div>  <span class="sel">torch why waybar</span>   <span class="sel">torch back 14</span></div>
+      <div style="margin-top:8px">weekly:</div>
+      <div>  <span class="sel">torch tidy --dry</span>   <span class="sel">torch carry ~/usb</span></div>
+      <div style="margin-top:8px">ideas</div>
+      <div>  - bar clock in 24h  <span class="a2">done mon</span></div>
+      <div>  - firefox always on workspace 3</div>
+    </div>
+  </div>
+</div>
+
+<!-- column 2: terminal + almanac, stacked -->
+<div class="col" style="left:420px;width:470px">
+  <div class="win" style="height:330px">
+    <div class="tag"><b>~/bench/tide-model</b><span class="cmd hot">Try</span><span class="cmd">Save</span><span class="cmd">Back</span><span class="cmd">Why</span></div>
+    <div class="txt">
+      <div><span class="a2">tide-model%</span> torch save 'before trying niri'</div>
+      <div>checking ........................ <span class="a2">ok</span></div>
+      <div>save point 14 · system only · /home untouched · 0.4 s</div>
+      <div class="dim">undo any time: torch back 14</div>
+      <div style="margin-top:8px"><span class="a2">tide-model%</span> torch try</div>
+      <div>next boot runs a copy of this system;</div>
+      <div>changes there are thrown away unless you keep them.</div>
+      <div>restart into the copy now? [y/N] <span class="cursor"></span></div>
+    </div>
+  </div>
+  <div class="win">
+    <div class="tag"><b>almanac</b><span class="cmd">Week</span><span class="cmd">Year</span><span class="cmd">Note</span></div>
+    <div class="txt">
+      <div><span class="dim">sun</span>        installed krita (flathub)</div>
+      <div><span class="dim">mon</span>   <span class="a2">12</span>   kernel 7.3, 412 packages</div>
+      <div><span class="dim">mon</span>        note: tuned the bar clock, 24h</div>
+      <div><span class="dim">tue</span>   <span class="a1">14</span>   <span class="a1">before trying niri</span></div>
+      <div class="dim" style="margin-top:8px">2026-03  tried niri, back after 1 day</div>
+      <div class="dim">2026-09  tried niri, back after 1 day</div>
+    </div>
+  </div>
+  <div class="win">
+    <div class="tag"><b>why waybar</b><span class="cmd">Close</span><span class="cmd">Edit</span><span class="cmd">Back</span></div>
+    <div class="txt">
+      <div>waybar  <span class="dim">the bar at the bottom of the screen</span></div>
+      <div style="margin-top:6px"><span class="dim">from    </span> package waybar 0.16.0, arch <span class="dim">extra</span></div>
+      <div><span class="dim">started </span> hyprland.lua, line 31</div>
+      <div><span class="dim">config  </span> ~/.config/waybar/  <span class="a2">yours</span>, changed 3×</div>
+      <div><span class="dim">        </span> last: mon, "tuned the bar clock, 24h"</div>
+      <div><span class="dim">using   </span> 38 MB, asleep</div>
+      <div style="margin-top:6px" class="dim">undo your changes: <span class="sel">torch back --file ~/.config/waybar</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- column 3: launcher as a plain command line -->
+<div class="col" style="left:890px;width:390px;border-right:none">
+  <div class="tag"><b>run</b><span class="cmd">Get</span><span class="cmd">Apps</span><span class="cmd">Files</span></div>
+  <div class="txt">
+    <div style="font-size:11px">› ni<span class="cursor"></span></div>
+    <div style="margin-top:6px" class="sel">niri           try it in a copy      ↵</div>
+    <div>night light    setting</div>
+    <div>niri-ideas.md  ~/notes</div>
+    <div>niri           almanac, 2×</div>
+    <div class="dim" style="margin-top:10px">any text is a command: a path opens,</div>
+    <div class="dim">a package name offers to install,</div>
+    <div class="dim">'why &lt;thing&gt;' explains it.</div>
+  </div>
+  <div class="swatches" style="top:230px;right:16px">
+    <div style="padding:6px 8px">palette · <span class="a1">4 colours</span>, whole system</div>
+    <div class="sw"><div class="mini"><i style="background:#1b1410"></i><i style="background:#f0e4cf"></i><i style="background:#ff6a2b"></i><i style="background:#7fb8a4"></i></div>ember <span class="a1">●</span></div>
+    <div class="sw"><div class="mini"><i style="background:#f4f0e6"></i><i style="background:#22252b"></i><i style="background:#d2452e"></i><i style="background:#3b6ea5"></i></div>paper</div>
+    <div class="sw"><div class="mini"><i style="background:#0f1a14"></i><i style="background:#cfe3c8"></i><i style="background:#e8c547"></i><i style="background:#6fa37b"></i></div>moss</div>
+    <div class="sw"><div class="mini"><i style="background:#ffffff"></i><i style="background:#000000"></i><i style="background:#000000"></i><i style="background:#000000"></i></div>1-bit (high contrast)</div>
+  </div>
+</div>
+
+<div class="status">
+  <span class="a1">▲</span>
+  <span><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box"></span></span>
+  <span>tide-model</span>
+  <span class="flash">saved 14: before trying niri</span>
+  <span class="grow"></span>
+  <span class="dim">calm</span>
+  <span>bat 71%</span>
+  <span>wifi</span>
+  <span>화 21:14</span>
+</div>
+</body></html>

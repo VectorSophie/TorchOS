@@ -1,0 +1,48 @@
+default install (base+desktop+hardware, deps resolved): 669 pkgs, 4.56 GiB installed size; unresolved: []
+  base         alone (with deps):  358 pkgs   2.23 GiB
+  desktop      alone (with deps):  538 pkgs   3.30 GiB
+  hardware     alone (with deps):  189 pkgs   0.87 GiB
+  +live         adds   19 pkgs   0.03 GiB; unresolved: []
+  +personal     adds   53 pkgs   0.56 GiB; unresolved: []
+  +development  adds   59 pkgs   1.53 GiB; unresolved: []
+  +creative     adds   51 pkgs   0.67 GiB; unresolved: []
+  +compatibility adds   89 pkgs   1.35 GiB; unresolved: []
+default + all optional sets: 909 pkgs 8.67 GiB
+largest 25 packages in the default install (MiB):
+     308.1  firefox
+     298.8  noto-fonts-cjk
+     231.9  ttf-jetbrains-mono-nerd
+     156.2  linux-lts
+     151.8  linux
+     147.6  llvm-libs
+     136.2  qt6-declarative
+     106.8  noto-fonts
+     104.1  linux-firmware-nvidia
+      96.9  linux-firmware-intel
+      81.9  kitty
+      79.1  js140
+      74.0  python
+      72.3  perl
+      67.7  qt6-base
+      65.3  hyprland
+      63.7  qt5-base
+      57.6  linux-firmware-atheros
+      55.1  sof-firmware
+      54.6  mesa
+      54.1  gtk4
+      53.2  gtk3
+      50.9  boost-libs
+      50.7  glibc
+      50.2  ffmpeg
+  share of linux-lts: 156 MiB
+  share of linux: 152 MiB
+  share of linux-firmware: 0 MiB
+  share of noto-fonts-cjk: 299 MiB
+  share of firefox: 308 MiB
+category sums in default install (MiB):
+  linux-firmware-*                    385
+  fonts (noto*/ttf-*/otf-*)           648
+  kernels (linux, linux-lts)          308
+  qt5-*                               108
+  qt6-*                               226
+  llvm-libs+mesa+vulkan               264

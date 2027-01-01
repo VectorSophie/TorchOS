@@ -1,0 +1,9 @@
+common-base                      241 pkgs  download    752 MiB  installed   1507 MiB
++sway-minimal                    355 pkgs  download    854 MiB  installed   1958 MiB
++hyprland-minimal                409 pkgs  download    945 MiB  installed   2227 MiB
++niri-minimal                    495 pkgs  download    981 MiB  installed   2497 MiB
++cosmic-group                    475 pkgs  download   1235 MiB  installed   3383 MiB
++xfce4-group                     374 pkgs  download    817 MiB  installed   1852 MiB
++gnome-group                     755 pkgs  download   1303 MiB  installed   3848 MiB
++plasma-meta                     723 pkgs  download   1464 MiB  installed   4124 MiB
+groups: cosmic=30 xfce4=14 gnome=58

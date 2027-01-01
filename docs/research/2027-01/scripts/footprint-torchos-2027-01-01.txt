@@ -1,0 +1,41 @@
+base                                 357 pkgs  download   1033 MiB  installed   2286 MiB
+base+desktop                         652 pkgs  download   1681 MiB  installed   4491 MiB
+installed-default                    670 pkgs  download   1724 MiB  installed   4667 MiB
+live-iso-set                         689 pkgs  download   1732 MiB  installed   4696 MiB
++personal                            720 pkgs  download   1902 MiB  installed   5240 MiB
++development                         726 pkgs  download   2094 MiB  installed   6233 MiB
++creative                            718 pkgs  download   1932 MiB  installed   5349 MiB
++compatibility                       756 pkgs  download   2012 MiB  installed   6049 MiB
+everything                           907 pkgs  download   2771 MiB  installed   8872 MiB
+
+largest packages in installed-default (installed MiB):
+     308  firefox
+     299  noto-fonts-cjk
+     232  ttf-jetbrains-mono-nerd
+     156  linux-lts
+     152  linux
+     148  llvm-libs
+     136  qt6-declarative
+     107  noto-fonts
+     104  linux-firmware-nvidia
+      97  linux-firmware-intel
+      82  kitty
+      79  js140
+      74  python
+      72  perl
+      68  qt6-base
+
+single-package closures on top of installed-default (extra installed MiB):
+  firefox: already in default (own size 308 MiB)
+  libreoffice-fresh: +554 MiB (39 pkgs)
+  wine: +593 MiB (2 pkgs)
+  lutris: +256 MiB (62 pkgs)
+  obs-studio: +418 MiB (10 pkgs)
+  docker: +222 MiB (4 pkgs)
+  rust: +803 MiB (15 pkgs)
+  nodejs: +78 MiB (5 pkgs)
+  noto-fonts-cjk: already in default (own size 299 MiB)
+  linux-lts: already in default (own size 156 MiB)
+  linux-firmware: already in default (own size 0 MiB)
+
+versions: hyprland=0.57.2-6 waybar=0.16.0-3 linux=7.3.11.arch1-2 grub=2:2.16-1 snapper=0.13.2-3 

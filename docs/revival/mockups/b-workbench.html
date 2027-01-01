@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Workbench</title>
+<style>
+@font-face{font-family:Pre;src:url(fonts/Pretendard-Regular.otf)}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansKR-Regular.ttf)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/IBMPlexSansKR-Medium.ttf)}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/IBMPlexSansKR-Bold.ttf)}
+@font-face{font-family:Dep;src:url(fonts/DepartureMono.woff2)}
+@font-face{font-family:PlexMono;src:url(fonts/IBMPlexMono-Regular.ttf)}
+:root{--ply:#e6dfd0;--hole:#c9bfa9;--graphite:#24221f;--tape:#1c1b19;--ember:#d9481a;--blue:#2c5a86;--mask:#efd57a;--panel:#f6f2e9;--line:#8f8672}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{font:13px/1.45 Plex,sans-serif;color:var(--graphite);background:var(--ply);
+  background-image:radial-gradient(circle,var(--hole) 2.2px,transparent 2.6px);background-size:24px 24px;background-position:12px 12px}
+.tape{font-family:Dep,monospace;text-transform:uppercase;letter-spacing:.12em;background:var(--tape);color:#f4f1ea;padding:3px 8px 2px;font-size:11px;display:inline-block;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tape.ember{background:var(--ember)}
+.tape.blue{background:var(--blue)}
+/* tool rail (bar) on the left */
+.rail{position:absolute;left:0;top:0;bottom:0;width:64px;background:var(--graphite);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:10px;color:#e9e3d6}
+.hook{width:40px;height:40px;border:2px solid #57524a;display:flex;align-items:center;justify-content:center;font-family:Dep;font-size:13px;position:relative}
+.hook.on{border-color:var(--ember);color:#fff;background:#3a1a10}
+.hook.busy:after{content:"";position:absolute;right:-5px;top:-5px;width:8px;height:8px;background:var(--mask)}
+.rail .sp{flex:1}
+.clock{font-family:Dep;font-size:13px;text-align:center;line-height:1.2}
+.clock small{display:block;font-size:10px;color:#b9b2a3}
+.gauge{width:10px;height:44px;border:2px solid #57524a;position:relative}
+.gauge i{position:absolute;left:0;right:0;bottom:0;height:70%;background:#e9e3d6}
+/* windows = panels clipped to the board */
+.panel{position:absolute;background:var(--panel);border:1.5px solid var(--graphite)}
+.panel .tab{position:absolute;left:-1.5px;top:-24px}
+.panel.focus{outline:3px solid var(--ember);outline-offset:-1px}
+.pad{padding:14px 16px}
+.term{background:#1e1d1b;color:#e8e2d4;font-family:PlexMono,monospace;font-size:12.5px;line-height:19px}
+.term .m{color:#a79f8e}
+.term .o{color:#9fd39a}
+/* launcher: label maker + pegboard of tools */
+.maker{position:absolute;left:390px;top:170px;width:560px;background:var(--panel);border:1.5px solid var(--graphite);box-shadow:6px 6px 0 rgba(36,34,31,.25)}
+.maker .strip{margin:14px 16px 10px;background:var(--tape);color:#f4f1ea;font-family:Dep;letter-spacing:.14em;font-size:24px;padding:8px 12px;display:flex;align-items:center;gap:6px;
+  clip-path:polygon(0 0,100% 0,98.5% 50%,100% 100%,0 100%,1.5% 50%)}
+.maker .strip .cur{width:12px;height:22px;background:var(--ember)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:2px 16px 16px}
+.tool{border:1.5px solid var(--graphite);padding:10px 8px 8px;display:flex;flex-direction:column;gap:6px;position:relative;background:#fbf8f1}
+.tool:before{content:"";position:absolute;top:-6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ply);border:1.5px solid var(--graphite)}
+.tool.sel{background:var(--mask)}
+.tool b{font-weight:600;font-size:13px}
+.tool span{font-size:11px;color:#5e574b}
+/* masking-tape note */
+.note{position:absolute;right:30px;bottom:40px;width:250px;background:#fffdf6;border:1px solid #d8cfba;padding:16px 14px 12px;transform:rotate(1.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.12)}
+.note:before{content:"";position:absolute;top:-9px;left:80px;width:86px;height:18px;background:rgba(239,213,122,.85);transform:rotate(-3deg)}
+/* save-point tags hanging on a hook */
+.tags{position:absolute;right:300px;bottom:22px;display:flex;gap:14px;align-items:flex-start}
+.tag{width:96px;padding:18px 8px 8px;background:#f8efd9;border:1.5px solid var(--graphite);clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%);position:relative;font-size:11px;line-height:1.3}
+.tag:before{content:"";position:absolute;top:6px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--graphite);background:var(--ply)}
+.tag.new{background:var(--mask)}
+</style></head><body>
+
+<div class="rail">
+  <svg width="28" height="34" viewBox="0 0 28 34"><path d="M14 2c5 7 9 10 9 16a9 9 0 0 1-18 0c0-4 2-6 4-9 1 3 2 4 4 4-1-4-1-7 1-11z" fill="#d9481a"/><rect x="11" y="27" width="6" height="6" fill="#e9e3d6"/></svg>
+  <div class="hook">1</div>
+  <div class="hook on">2</div>
+  <div class="hook busy">3</div>
+  <div class="hook">4</div>
+  <div class="sp"></div>
+  <div class="gauge" title="battery 71%"><i></i></div>
+  <div class="clock">21:14<small>화요일</small></div>
+</div>
+
+<div class="panel" style="left:96px;top:44px;width:470px;height:300px">
+  <div class="tab"><span class="tape" style="text-transform:none">연구노트.md</span></div>
+  <div class="pad" style="font-size:14px;line-height:1.6">
+    <div style="font-weight:700;font-size:18px;margin-bottom:6px">Tide model, week 3</div>
+    <p>Residuals look seasonal. Try a 12.42 h component first.</p>
+    <p>조석 성분 M2를 먼저 넣어 보기. 나머지는 다음 주.</p>
+    <p style="margin-top:10px">☑ load gauge data (2019–2026)<br>☐ fit harmonic model<br>☐ compare with last year's notes</p>
+  </div>
+</div>
+
+<div class="panel focus term" style="left:590px;top:44px;width:666px;height:330px">
+  <div class="tab"><span class="tape ember" style="text-transform:none">kitty · ~/bench/tide-model</span></div>
+  <div class="pad">
+    <div><span class="m">tide-model ›</span> torch save "before trying niri"</div>
+    <div>checking <span class="m">…………………………</span> <span class="o">ok</span></div>
+    <div>save point 14 · system only · /home untouched · 0.4 s</div>
+    <div class="m">undo any time: torch back 14</div>
+    <div style="margin-top:10px"><span class="m">tide-model ›</span> torch try</div>
+    <div>next boot runs a copy of this system; changes there are</div>
+    <div>thrown away unless you keep them.</div>
+    <div>restart into the copy now? [y/N] ▌</div>
+  </div>
+</div>
+
+<div class="maker">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0"><span class="tape blue">label maker</span><span style="font-size:11px;color:#6b6457">type to find a tool · ↵ to hang it on the bench</span></div>
+  <div class="strip">NI<span class="cur"></span></div>
+  <div class="tools">
+    <div class="tool sel"><b>niri</b><span>try in a copy ↵</span></div>
+    <div class="tool"><b>Night light</b><span>setting</span></div>
+    <div class="tool"><b>niri-ideas.md</b><span>~/notes</span></div>
+    <div class="tool"><b>“niri”</b><span>almanac · 2×</span></div>
+  </div>
+</div>
+
+<div class="tags">
+  <div class="tag"><b>12</b> · Mon<br>kernel 7.3</div>
+  <div class="tag"><b>13</b> · Tue<br>krita</div>
+  <div class="tag new"><b>14</b> · 21:14<br>before niri</div>
+</div>
+
+<div class="note">
+  <div style="font-family:Dep;font-size:11px;letter-spacing:.1em;color:#b83a0b">SAVE POINT 14</div>
+  <div style="font-weight:600;font-size:15px;margin:2px 0">before trying niri</div>
+  <div style="font-size:12px;color:#5e574b">hung on the board at 21:14 · 38 MB</div>
+</div>
+</body></html>

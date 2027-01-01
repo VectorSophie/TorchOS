@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Almanac</title>
+<style>
+@font-face{font-family:Gowun;src:url(fonts/GowunBatang-Regular.ttf)}
+@font-face{font-family:Gowun;font-weight:700;src:url(fonts/GowunBatang-Bold.ttf)}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansKR-Regular.ttf)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/IBMPlexSansKR-Medium.ttf)}
+@font-face{font-family:PlexMono;src:url(fonts/IBMPlexMono-Regular.ttf)}
+:root{--paper:#f6f1e4;--page:#fbf8f0;--ink:#1f2a4a;--pencil:#6f6a5c;--red:#c2402a;--rule:#d9d1bd;--hi:#f1df79}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{font:13.5px/1.55 Plex,sans-serif;color:var(--ink);background:#e9e2d0}
+/* running head */
+.head{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;padding:0 28px;gap:22px;font-family:Gowun;font-size:14px;color:var(--ink);border-bottom:1px solid #c9bfa6;background:#efe8d6}
+.head .grow{flex:1}
+.head .pg{font-family:PlexMono;font-size:12px;color:var(--pencil)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:7px;height:7px;border:1px solid var(--ink);border-radius:50%;display:block}
+.dots i.on{background:var(--ink)}
+/* pages side by side: a scrolling strip */
+.strip{position:absolute;top:54px;left:-236px;display:flex;gap:24px}
+.page{background:var(--page);height:520px;position:relative;box-shadow:0 1px 0 #cfc5ac,0 3px 0 #e0d7c2;padding:26px 28px 20px 60px;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 27px;background-position:0 52px}
+.page:before{content:"";position:absolute;left:44px;top:0;bottom:0;width:1px;background:#e3a698}
+.page h1{font-family:Gowun;font-weight:700;font-size:26px;line-height:1.2;margin-bottom:10px}
+.page .date{font-family:Gowun;color:var(--pencil);font-size:13px;margin-bottom:2px}
+.page.dim{opacity:.55}
+.page .foot{position:absolute;bottom:14px;right:22px;font-family:PlexMono;font-size:11px;color:var(--pencil)}
+.mono{font-family:PlexMono;font-size:12.5px;line-height:27px}
+.mark{background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.hand{position:absolute;font-family:Gowun;color:var(--red);font-size:15px;transform:rotate(-4deg)}
+/* index (launcher) */
+.index{position:absolute;left:330px;top:170px;width:420px;background:var(--page);border:1px solid #b9ae93;box-shadow:0 18px 40px -18px rgba(31,42,74,.45);padding:18px 22px}
+.index .q{font-family:Gowun;font-size:26px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.index .q small{font-family:Plex;font-size:12px;color:var(--pencil);margin-left:auto}
+.entry{display:flex;align-items:baseline;gap:6px;padding:4px 0;font-size:14px}
+.entry .lead{flex:1;border-bottom:1.5px dotted #b3aa93;transform:translateY(-4px)}
+.entry .ref{font-family:PlexMono;font-size:12px;color:var(--pencil)}
+.entry.sel{color:var(--red)}
+.entry.sel .ref{color:var(--red)}
+/* margin note = notification */
+.margin{position:absolute;left:1034px;top:74px;width:220px;font-family:Gowun;color:var(--red);font-size:15px;line-height:1.45}
+.margin b{font-weight:700}
+</style></head><body>
+
+<div class="head">
+  <svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1c3 4 5 6 5 9.5a5 5 0 0 1-10 0C3 8 4 7 5.5 5c.5 2 1.2 2.5 2.3 2.5C7.3 5.5 7 3.5 8 1z" fill="none" stroke="#c2402a" stroke-width="1.4"/><path d="M6.5 16h3v3h-3z" fill="#1f2a4a"/></svg>
+  <span>TorchOS Almanac</span>
+  <div class="dots"><i></i><i class="on"></i><i></i></div>
+  <span class="pg">bench · tide-model</span>
+  <span class="grow"></span>
+  <span class="pg">71% · wi-fi</span>
+  <span>1월 5일 화요일 · 저녁 9시 14분</span>
+</div>
+
+<div class="strip">
+  <div class="page dim" style="width:300px">
+    <div class="date">Monday</div><h1>Kernel 7.3</h1>
+    <p>Updated 412 packages. Save point 12 before, 12b after.</p>
+  </div>
+
+  <div class="page" style="width:440px">
+    <div class="date">Tuesday, week 3</div>
+    <h1>Tide model</h1>
+    <p>Residuals look seasonal. Try a 12.42 h component first.</p>
+    <p>조석 성분 M2를 먼저 넣어 보기. 나머지는 다음 주.</p>
+    <p>☑ load gauge data (2019–2026)</p>
+    <p>☐ fit harmonic model</p>
+    <p>☐ compare with <span class="mark">last year's notes</span></p>
+    <div class="foot">연구노트.md · p. 2</div>
+  </div>
+
+  <div class="page" style="width:456px">
+    <div class="date">Tuesday, 21:14</div>
+    <h1>Before trying Niri</h1>
+    <div class="mono">
+      <div>› torch save "before trying niri"</div>
+      <div>save point 14 · system only · /home untouched · 0.4 s</div>
+      <div>› torch try</div>
+      <div>next boot runs a copy of this system;</div>
+      <div>changes there are thrown away</div>
+      <div>unless you keep them.</div>
+      <div>restart into the copy now? [y/N] ▍</div>
+    </div>
+    <div class="hand" style="left:70px;top:372px">↑ you can always turn back to this page</div>
+    <div class="foot">kitty · p. 3</div>
+  </div>
+</div>
+
+<div class="index">
+  <div class="q">ni<span style="border-left:2px solid #1f2a4a;height:26px;display:inline-block;transform:translateY(5px)"></span><small>index</small></div>
+  <div class="entry sel">Niri, try in a copy<span class="lead"></span><span class="ref">↵</span></div>
+  <div class="entry">Night light<span class="lead"></span><span class="ref">settings</span></div>
+  <div class="entry">niri-ideas.md<span class="lead"></span><span class="ref">~/notes</span></div>
+  <div class="entry">Niri, in the almanac<span class="lead"></span><span class="ref">Mar 2026, Sep 2026</span></div>
+</div>
+
+<div class="margin">
+  <svg width="40" height="26" viewBox="0 0 40 26" style="display:block;margin-bottom:2px"><path d="M38 4C26 2 12 6 4 20M4 20l1-8M4 20l8-3" fill="none" stroke="#c2402a" stroke-width="1.5" stroke-linecap="round"/></svg>
+  <b>Saved, 21:14.</b><br>Page 14: “before trying niri”.<br><span style="color:#8b8575;font-size:13px">You tried Niri twice last year. Both times you came back after a day.</span>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;height:176px;border-top:1px solid #c9bfa6;background:#efe8d6;padding:16px 28px">
+  <div style="font-family:Gowun;font-size:15px;margin-bottom:12px">This week in the almanac <span style="font-family:PlexMono;font-size:11px;color:#8b8575;margin-left:10px">save points are pages you can turn back to</span></div>
+  <div style="display:flex;gap:0;position:relative">
+    <div style="position:absolute;left:0;right:0;top:9px;height:1px;background:#1f2a4a"></div>
+    <div style="flex:1;position:relative;padding-top:22px"><span style="position:absolute;top:4px;left:0;width:11px;height:11px;border:1.5px solid #1f2a4a;background:#efe8d6;border-radius:50%"></span><div style="font-family:PlexMono;font-size:11px;color:#8b8575">SUN</div>Installed <b style="font-weight:500">Krita</b> from Flathub</div>
+    <div style="flex:1;position:relative;padding-top:22px"><span style="position:absolute;top:4px;left:0;width:11px;height:11px;border:1.5px solid #1f2a4a;background:#1f2a4a;border-radius:50%"></span><div style="font-family:PlexMono;font-size:11px;color:#8b8575">MON · page 12</div>Kernel 7.3, 412 packages</div>
+    <div style="flex:1;position:relative;padding-top:22px"><span style="position:absolute;top:4px;left:0;width:11px;height:11px;border:1.5px solid #1f2a4a;background:#efe8d6;border-radius:50%"></span><div style="font-family:PlexMono;font-size:11px;color:#8b8575">MON</div>Note: “tuned the bar clock, 24h”</div>
+    <div style="flex:1;position:relative;padding-top:22px;color:#c2402a"><span style="position:absolute;top:4px;left:0;width:11px;height:11px;border:1.5px solid #c2402a;background:#c2402a;border-radius:50%"></span><div style="font-family:PlexMono;font-size:11px">TUE 21:14 · page 14</div>Before trying Niri</div>
+  </div>
+</div>
+</body></html>
