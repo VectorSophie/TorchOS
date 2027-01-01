@@ -11,3 +11,8 @@ in, before Btrfs compression and without generated files such as initramfs image
 | `footprint.py` | `python3 footprint.py <dir with core.db extra.db multilib.db> packages/` (independent cross-check, hard dependencies only) | `footprint-2027-01-01.txt` |
 
 The two methods agree: 669–670 packages, 4.56 GiB installed for the default install.
+
+`shells-bench/` holds the idle-memory and startup benchmark for bars, launchers and notification daemons in
+[`../shells-wm.md`](../shells-wm.md) §0: `cfg/bench.sh` and `cfg/bench2.sh` run inside an `archlinux:latest`
+container with `cfg/` mounted at `/cfg`, under headless sway. `results-run*.txt` are the raw outputs. They give
+only relative ordering (no GPU, no laptop); re-measure on the Gram.

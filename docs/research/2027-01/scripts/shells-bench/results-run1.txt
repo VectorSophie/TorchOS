@@ -1,0 +1,3 @@
+sway_pss: 293 238 203
+waybar run=0 procs=1 rss_MBx10=497 pss_MBx10=382 uss_MBx10=335 cpu_ticks_30s=2 time_to_map_ms=226
+finished

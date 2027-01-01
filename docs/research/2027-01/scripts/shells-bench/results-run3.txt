@@ -1,0 +1,26 @@
+sway_pss: 290 181 126
+sway_alive=yes fuzzel run=0 procs=1 rss_MBx10=200 pss_MBx10=107 uss_MBx10=79 cpu_ticks_30s=0 time_to_map_ms=32
+sway_alive=yes fuzzel run=1 procs=1 rss_MBx10=197 pss_MBx10=106 uss_MBx10=79 cpu_ticks_30s=0 time_to_map_ms=32
+sway_alive=yes fuzzel run=2 procs=1 rss_MBx10=199 pss_MBx10=107 uss_MBx10=79 cpu_ticks_30s=0 time_to_map_ms=32
+sway_alive=yes fuzzel run=3 procs=1 rss_MBx10=197 pss_MBx10=106 uss_MBx10=78 cpu_ticks_30s=0 time_to_map_ms=32
+sway_alive=yes wofi run=0 procs=1 rss_MBx10=573 pss_MBx10=348 uss_MBx10=273 cpu_ticks_30s=6 time_to_map_ms=79
+sway_alive=yes wofi run=1 procs=1 rss_MBx10=563 pss_MBx10=340 uss_MBx10=267 cpu_ticks_30s=4 time_to_map_ms=128
+sway_alive=yes wofi run=2 procs=1 rss_MBx10=566 pss_MBx10=341 uss_MBx10=267 cpu_ticks_30s=5 time_to_map_ms=98
+sway_alive=yes wofi run=3 procs=1 rss_MBx10=563 pss_MBx10=341 uss_MBx10=267 cpu_ticks_30s=6 time_to_map_ms=96
+sway_alive=yes mako run=0 procs=1 rss_MBx10=94 pss_MBx10=32 uss_MBx10=19 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes mako run=1 procs=1 rss_MBx10=91 pss_MBx10=32 uss_MBx10=20 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes mako run=2 procs=1 rss_MBx10=93 pss_MBx10=33 uss_MBx10=20 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes mako run=3 procs=1 rss_MBx10=93 pss_MBx10=32 uss_MBx10=20 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes swaync run=0 procs=1 rss_MBx10=400 pss_MBx10=295 uss_MBx10=268 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes swaync run=1 procs=1 rss_MBx10=401 pss_MBx10=297 uss_MBx10=271 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes swaync run=2 procs=1 rss_MBx10=403 pss_MBx10=299 uss_MBx10=271 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes swaync run=3 procs=1 rss_MBx10=401 pss_MBx10=296 uss_MBx10=269 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes dunst run=0 procs=1 rss_MBx10=113 pss_MBx10=40 uss_MBx10=26 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes dunst run=1 procs=1 rss_MBx10=113 pss_MBx10=39 uss_MBx10=24 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes dunst run=2 procs=1 rss_MBx10=115 pss_MBx10=41 uss_MBx10=26 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes dunst run=3 procs=1 rss_MBx10=116 pss_MBx10=41 uss_MBx10=26 cpu_ticks_30s=0 time_to_map_ms=NA
+sway_alive=yes quickshell-default run=0 procs=1 rss_MBx10=1673 pss_MBx10=1563 uss_MBx10=1528 cpu_ticks_30s=5 time_to_map_ms=263
+sway_alive=yes quickshell-default run=1 procs=1 rss_MBx10=1700 pss_MBx10=1589 uss_MBx10=1553 cpu_ticks_30s=5 time_to_map_ms=140
+sway_alive=yes quickshell-default run=2 procs=1 rss_MBx10=1695 pss_MBx10=1585 uss_MBx10=1549 cpu_ticks_30s=5 time_to_map_ms=135
+sway_alive=yes quickshell-default run=3 procs=1 rss_MBx10=1691 pss_MBx10=1583 uss_MBx10=1549 cpu_ticks_30s=5 time_to_map_ms=135
+finished

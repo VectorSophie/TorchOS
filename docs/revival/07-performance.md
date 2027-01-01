@@ -65,6 +65,29 @@ Sandbox container (4 CPUs, no KVM, warm Rust cache). Package build from an empty
 The repo's own records: ISO build 645–683 s on the owner's 8-CPU Linux host, Calamares install 166 s in KVM. The ISO
 stage of this session's build is recorded in [01-status.md](01-status.md#2-build-and-test-baseline-re-run-this-session).
 
+### Shell components, idle (relative ordering only)
+
+An Arch container running headless sway (software rendering, no GPU, 4 vCPU). Each component ran alone; a warm-up
+run was discarded; values are medians of three runs. Memory is PSS 10 s after start, summed over child processes.
+Method, raw results and caveats: [`shells-wm.md` §0](../research/2027-01/shells-wm.md) and
+[`scripts/shells-bench/`](../research/2027-01/scripts/shells-bench/).
+
+| Component | PSS | Launch to on screen |
+|---|---|---|
+| mako | 3.2 MB | — |
+| dunst | 4.0 MB | — |
+| fuzzel | 10.6 MB | 32 ms |
+| swaync | 30 MB | — |
+| wofi (today's launcher) | 34 MB | ~98 ms |
+| waybar (today's bar) | 37 MB | ~180 ms |
+| Quickshell minimal bar, Qt software renderer | 55 MB | ~110 ms |
+| ironbar (GTK4) | 157 MB | — |
+| Quickshell minimal bar, llvmpipe GL | 159 MB | — |
+
+A Quickshell launcher that stays resident and is shown over IPC took 103–324 ms to appear with Qt's software renderer: slower than fuzzel starting
+cold. Without a GPU these numbers only rank the components; Iris Xe with real GL can change the Qt rows a lot. This
+is the measured floor that D5's prototype has to be compared against on the Gram.
+
 ## 2. Published baselines (for orientation only)
 
 No source measures the desktops under one method on current software. What exists:

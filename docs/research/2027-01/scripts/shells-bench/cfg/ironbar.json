@@ -1,0 +1,6 @@
+{
+  "position": "top", "height": 30,
+  "start": [ { "type": "workspaces" } ],
+  "center": [ { "type": "clock", "format": "%H:%M:%S" } ],
+  "end": [ { "type": "tray" } ]
+}
