@@ -202,7 +202,7 @@ Hyprland/aquamarine, and GPU render activity tied to cursor movement.
 
 ### 3.0 Rules for every measurement
 
-Borrowed from the owner's VCTS evaluation conventions (a private repository): keep raw output with command, environment and commit; write the
+Borrowed from the owner's evaluation conventions (a private repository): keep raw output with command, environment and commit; write the
 threshold **before** measuring; "not measured" is not zero; compare against another system only in a matching
 configuration.
 

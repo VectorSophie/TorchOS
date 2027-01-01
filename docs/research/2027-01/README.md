@@ -20,6 +20,6 @@ Conventions in the notes:
 Not included:
 - **Screenshots.** The notes name files in a `shots/` folder. Those are images of other projects, so they were not
   committed. Every screenshot is listed with its source, so it can be retaken.
-- **The note on the owner's private VCTS repositories.** Its conclusions that matter for TorchOS are in
+- **The note on the owner's private repositories.** Its conclusions that matter for TorchOS are in
   07-performance §6 and decision D13 in the revival README.
 - **Paths beginning `<session scratch>/`** pointed at a temporary working folder that no longer exists.

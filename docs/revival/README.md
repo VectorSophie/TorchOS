@@ -95,7 +95,7 @@ Most important first. Each has my recommendation; none is made.
   - Add GitHub Actions for everything that runs without KVM (T0.2).
   - Probe whether runners expose `/dev/kvm` for nightly VM tests.
 - **D13. Commit attribution.**
-  - Your vcts-infra convention (`Assisted-by:`, no session links) has not been adopted in TorchOS.
+  - The commit convention from your other projects (an `Assisted-by:` trailer, no session links) has not been adopted in TorchOS.
   - 56 of TorchOS's 65 non-merge commits would fail its checker.
   - Adopt it from now on, or keep the current trailers?
 - **D14. When to do plan-bound authorization** (polkit for the *confirmation*). Recommendation: design it before

@@ -94,7 +94,7 @@ No source measures the desktops under one method on current software. What exist
 
 ## 4. How to measure
 
-Rules for every run (adopted from the owner's VCTS discipline, see §6):
+Rules for every run (adopted from the owner's evaluation conventions, see §6):
 - Set the threshold before measuring.
 - Keep the raw logs next to the result.
 - Report N, median and spread.
@@ -127,16 +127,17 @@ own recovery. Published numbers are not enough for a claim.
 
 QEMU's virtual power counters only split the host's energy by vCPU time. A VM power number is not a number.
 
-## 6. Reusing the owner's VCTS work
+## 6. Reusing the owner's evaluation conventions
 
-- **Hexagon schema and rubric (vcts-infra, draft 0.1):** use its record shape for each measurement: what was
-  measured, how, on what, when, the raw log, and a pass/fail against a pre-set threshold. Measure from outside the
-  process being measured.
-- **Fail-closed CI habits:** a missing tool or unreachable mirror fails the run instead of "skipped" (T0.3).
-- **Fake tools on `PATH`** (the vcts-dsh test pattern): test `torch doctor`, `torch diagnose` and `rollcall`-style
-  checks offline, with a `schema_version` in their JSON.
-- Not reused: vcts-rayui (no Wayland layer-shell and no screen-reader support yet) and vcts-cci (it can't run
-  Docker, the ISO build or KVM). A rayui spike for one small TorchOS surface is possible later, but not as the shell.
+From the owner's own measurement conventions (kept in a private repository):
+
+- **One record per measurement:** what was measured, how, on what machine, when, the raw log, and a pass/fail
+  against a threshold set beforehand. Measure from outside the process being measured.
+- **Fail closed:** a missing tool or unreachable mirror fails the run instead of reporting "skipped" (T0.3).
+- **Fake tools on `PATH`:** test `torch doctor`, `torch diagnose` and `rollcall`-style checks offline, with a
+  `schema_version` in their JSON.
+- The owner's UI toolkit and CI runner were considered and not reused: neither yet covers Wayland layer-shell,
+  screen readers, or KVM-based ISO testing.
 
 ## 7. Proposed targets (proposals, not claims)
 
